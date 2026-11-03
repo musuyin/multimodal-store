@@ -15,6 +15,8 @@
 - **完整技术说明**：[项目技术报告](docs/reports/project_technical_report.md)
 - **检索平台架构评估**：[Markdown](docs/reports/retrieval_platform_architecture_assessment.md) · [HTML](docs/reports/retrieval_platform_architecture_assessment.html)（Schema、Data-Juicer 交付、建边时机与实施边界）
 - **本地入库与 CRUD（已实现）**：[运行说明与 API](docs/local_lancedb.md)
+- **服务器统一环境与原始存储**：[部署说明](docs/server_environment.md)（Data-Juicer cleaning 依赖组、raw-data、执行入口）
+- **本地清洗与向量/关系检索**：[小样本运行说明](docs/local_multimodal_pipeline.md)（真实 Data-Juicer CLI、RF 特征、LanceDB、图扩展 API 与验收边界）
 - **数据集模态比例（仅元数据）**：[HTML 饼图报表](data/reports/dataset_modality_report.html) · [统计口径与重建](docs/dataset_modality_report.md)
 - **后续扩展计划**：[Schema 驱动的大规模、多模态 LanceDB 导入路线图](docs/plans/lancedb_ingestion_roadmap.md)
 - **阶段展示**：[当前实现与下一步计划（HTML）](docs/presentations/data-governance-roadmap/index.html)
@@ -99,7 +101,7 @@ templates/
 | 目录 | 用途 | 规则 |
 |---|---|---|
 | `datasets/` | 四名成员的原始交付 | 只读，不由处理脚本改写 |
-| `data/raw/` | 已批准下载的原始文件 | 只增不改，原件不自动删除 |
+| `raw-data/` | 已批准下载的原始文件 | 只增不改、Git 忽略；`data/raw/` 保留为旧存储 |
 | `data/staging/` | 解压、抽取、转换、待验收内容 | 可重新生成 |
 | `data/curated/` | 通过门禁的受控发布数据/索引 | 当前发布元数据索引，不默认复制受限载荷 |
 | `data/records/` | 标准化实体、关系、冲突 | 可由导入/治理脚本重建 |
@@ -200,11 +202,11 @@ uv run python scripts/collect_sources.py --target COLLECT-DRONERF-MENDELEY
 
 ```bash
 uv run python scripts/download_artifacts.py \
-  --target DOWNLOAD-DRONERF-RF-DATA-10000-L \
+  --target DOWNLOAD-DRONERF-RF-DATA-10000-L-RAR \
   --allow-download
 ```
 
-每个下载目标须在 `configs/download_targets.json` 配置 HTTPS URL、来源 ID、预期 SHA-256、大小上限、许可、`approved: true` 和 `allow_download: true`。下载器只有在哈希匹配时才原子归档到 `data/raw/` 并生成收据。
+每个下载目标须在 `configs/download_targets.json` 配置 HTTPS URL、来源 ID、预期 SHA-256、大小上限、许可、`approved: true` 和 `allow_download: true`。下载器只有在哈希匹配时才原子归档到 `raw-data/downloaded/` 并生成收据；旧 `data/raw/` 内容保留。
 
 ### 5. 静态检查
 

@@ -1,0 +1,3 @@
+# Preserve the reviewed upstream operator bytes used by handoff SHA-256 checks.
+scripts/cleaning_ops/*.py text eol=lf
+schemas/multimodal_*.v1.schema.json text eol=lf

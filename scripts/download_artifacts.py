@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import shutil
 import ssl
 import sys
@@ -22,7 +23,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[1]
 TARGETS = ROOT / "configs" / "download_targets.json"
-RAW = ROOT / "data" / "raw" / "downloaded"
+RAW = ROOT / "raw-data" / "downloaded"
 RECEIPTS = ROOT / "data" / "receipts" / "downloads"
 USER_AGENT = "drone-data-collector/0.1 (+research data governance; contact project owner)"
 
@@ -52,7 +53,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Download reviewed public artifacts only when target and CLI both allow it.")
     parser.add_argument("--target", action="append", required=True, help="Approved target_id; repeatable.")
     parser.add_argument("--allow-download", action="store_true", help="Required second confirmation.")
+    parser.add_argument("--raw-root", type=Path, default=RAW, help="Raw storage; default raw-data/downloaded.")
     args = parser.parse_args()
+    raw = args.raw_root.resolve()
+    if raw == ROOT or raw.is_relative_to(ROOT / "datasets") or ROOT.is_relative_to(raw):
+        parser.error("raw storage must not cover the repository or read-only datasets")
     if not args.allow_download:
         parser.error("--allow-download is required; no artifact is downloaded by default")
     targets = json.loads(TARGETS.read_text(encoding="utf-8")) if TARGETS.exists() else []
@@ -68,13 +73,24 @@ def main() -> int:
         url = target.get("url")
         if not url or not url.startswith("https://"):
             results.append({"target_id": target_id, "status": "skipped", "reason": "only explicit HTTPS URLs are supported"}); continue
-        if target.get("expected_sha256") is None:
+        if not isinstance(target.get("expected_sha256"), str) or not re.fullmatch(r"[0-9a-f]{64}", target["expected_sha256"]):
             results.append({"target_id": target_id, "status": "skipped", "reason": "expected_sha256 is required for immutable acceptance"}); continue
         max_bytes = int(target.get("max_bytes", 0))
         if max_bytes <= 0:
             results.append({"target_id": target_id, "status": "skipped", "reason": "positive max_bytes is required"}); continue
         receipt = {"target_id": target_id, "url": url, "started_at": now(), "status": "failed"}
-        temporary = RAW / ".partial" / f"{uuid.uuid4().hex}.part"
+        filename = safe_name(target.get("filename") or Path(urlparse(url).path).name)
+        existing = raw / safe_name(target.get("source_id", "unknown-source")) / target["expected_sha256"][:16] / filename
+        if existing.exists():
+            matches = digest(existing) == target["expected_sha256"] and existing.stat().st_size <= max_bytes
+            receipt.update(status="accepted" if matches else "failed", finished_at=now(),
+                           sha256=target["expected_sha256"], reused_existing=matches,
+                           raw_path=existing.relative_to(ROOT).as_posix() if existing.is_relative_to(ROOT) else filename)
+            if not matches: receipt["error"] = "existing immutable file failed verification; refusing overwrite"
+            save_json(RECEIPTS / f"{target_id}__{datetime.now(UTC).strftime('%Y%m%dT%H%M%SZ')}.json", receipt)
+            results.append({"target_id": target_id, "status": receipt["status"], "receipt": receipt})
+            continue
+        temporary = raw / ".partial" / f"{uuid.uuid4().hex}.part"
         try:
             temporary.parent.mkdir(parents=True, exist_ok=True)
             request = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"})
@@ -93,12 +109,12 @@ def main() -> int:
             if actual_sha != target["expected_sha256"]:
                 raise ValueError(f"sha256 mismatch: expected {target['expected_sha256']}, got {actual_sha}")
             filename = safe_name(target.get("filename") or Path(urlparse(url).path).name)
-            output = RAW / safe_name(target.get("source_id", "unknown-source")) / actual_sha[:16] / filename
+            output = raw / safe_name(target.get("source_id", "unknown-source")) / actual_sha[:16] / filename
             output.parent.mkdir(parents=True, exist_ok=True)
             if output.exists() and digest(output) != actual_sha:
                 raise ValueError(f"refusing to overwrite different immutable file: {output}")
             shutil.move(str(temporary), output)
-            receipt.update({"status": "accepted", "finished_at": now(), "sha256": actual_sha, "raw_path": output.relative_to(ROOT).as_posix(), "license_status": target.get("license_status", "unknown")})
+            receipt.update({"status": "accepted", "finished_at": now(), "sha256": actual_sha, "raw_path": output.relative_to(ROOT).as_posix() if output.is_relative_to(ROOT) else filename, "license_status": target.get("license_status", "unknown")})
         except (HTTPError, URLError, TimeoutError, OSError, ValueError) as exc:
             temporary.unlink(missing_ok=True)
             receipt.update({"finished_at": now(), "error": str(exc)})

@@ -31,7 +31,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TARGETS = ROOT / "configs" / "collection_targets.json"
 STATE_FILE = ROOT / "data" / "collection_state.json"
 METADATA_DIR = ROOT / "data" / "collection_metadata"
-RAW_DIR = ROOT / "data" / "raw" / "collected"
+RAW_DIR = ROOT / "raw-data" / "collected"
 USER_AGENT = "drone-data-collector/0.1 (+research data governance; contact project owner)"
 
 

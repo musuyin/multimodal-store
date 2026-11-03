@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rag-data-collector:multimodal-quality-report:v1",
+  "title": "Multimodal Quality Report v1",
+  "type": "object",
+  "required": ["schema_version", "dataset_id", "status", "transform_version", "input_count", "processed_count", "quality_flags"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "dataset_id": {"enum": ["Anti-UAV300", "DroneRF", "MMAUD"]},
+    "status": {"enum": ["FULLY_CLEANED", "AVAILABLE_SUBSET_CLEANED", "PARTIALLY_PROCESSED", "FAILED"]},
+    "transform_version": {"type": "string", "minLength": 1},
+    "input_count": {"type": "integer", "minimum": 0},
+    "processed_count": {"type": "integer", "minimum": 0},
+    "quality_flags": {"type": "array", "items": {"type": "string"}}
+  }
+}

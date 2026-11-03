@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-10-27T15:06:45Z",
+  "generated_at": "2026-11-03T00:43:50Z",
   "include_fixtures": false,
   "input_roots": [
     "datasets"
   ],
-  "files_scanned": 120,
+  "files_scanned": 188,
   "exact_duplicate_groups": 1,
   "records_validated": 38,
   "issue_counts": {

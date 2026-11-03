@@ -1,0 +1,17 @@
+{
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "packages": {
+    "lancedb": "0.40.0",
+    "pyarrow": "26.0.0",
+    "py-data-juicer": "1.6.1",
+    "torch": "2.8.0"
+  },
+  "lancedb_read_write": true,
+  "sqlite_read_write": true,
+  "gpu": {
+    "name": "NVIDIA RTX PRO 4500 Blackwell",
+    "cuda_runtime": "12.8",
+    "kernel_matmul": true
+  },
+  "cleaning_synthetic_smoke": true
+}

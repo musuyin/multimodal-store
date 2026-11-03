@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rag-data-collector:multimodal-asset:v1",
+  "title": "Multimodal Asset v1",
+  "type": "object",
+  "required": ["schema_version", "dataset_id", "asset_id", "modality", "source_uri", "source_sha256", "quality_flags", "transform_version"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "dataset_id": {"enum": ["Anti-UAV300", "DroneRF", "MMAUD"]},
+    "asset_id": {"type": "string", "minLength": 1},
+    "modality": {"type": "string", "minLength": 1},
+    "source_uri": {"type": "string", "minLength": 1},
+    "source_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "quality_flags": {"type": "array", "items": {"type": "string"}},
+    "transform_version": {"type": "string", "minLength": 1},
+    "sequence_id": {"type": "string", "minLength": 1},
+    "timestamp": {"type": "string", "minLength": 1},
+    "segment_id": {"type": "integer", "minimum": 0},
+    "source_id": {"type": "string", "minLength": 1},
+    "size_bytes": {"type": "integer", "minimum": 0}
+  }
+}

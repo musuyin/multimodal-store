@@ -6,6 +6,8 @@ __pycache__/
 # uv's resolution lock is intentionally committed; only its local cache is ignored.
 .uv-cache/
 .uv-tools/
+raw-data/**
+!raw-data/.gitkeep
 
 # Local LanceDB, receipts, audit journal, and process locks (may contain restricted records).
 data/local/**

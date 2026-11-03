@@ -12,7 +12,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-RAW = ROOT / "data" / "raw" / "downloaded" / "SRC-DRONERF-1C11757D5B"
+RAW = ROOT / "raw-data" / "downloaded" / "SRC-DRONERF-1C11757D5B"
 STAGING = ROOT / "data" / "staging" / "downloaded" / "DroneRF"
 CONTROLLED = ROOT / "data" / "staging" / "controlled_samples" / "DroneRF" / "data"
 REPORTS = ROOT / "data" / "reports"

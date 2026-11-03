@@ -1,0 +1,102 @@
+{
+  "verified_date": "2026-11-03",
+  "scope": "local independent Data-Juicer CLI to retrieval; authored synthetic RF, not original datasets",
+  "platform": "Windows",
+  "python": "3.12.14",
+  "packages": {
+    "py-data-juicer": "1.6.1",
+    "torch": "2.8.0",
+    "ray": "2.59.0",
+    "numpy": "2.5.4",
+    "lancedb": "0.40.0",
+    "pyarrow": "26.0.0"
+  },
+  "handoff": {
+    "files_verified": 55,
+    "manifest_sha256": "297dd408b215e4422bd2042eec77e1abb3984d8f37e52d94723783d7cc95f52b",
+    "operator_sha256": "049da10b0dadd8132aaa3f5407a82830a17b8919a759f6c32665f5503445573c"
+  },
+  "synthetic": true,
+  "cleaning_executed": true,
+  "receipt": {
+    "generation": "5b6ef90f9402fbab40917530263ba5b9e77c84bb6a5e0ca73d53a25cbd3d28dd-11068ee84b74",
+    "fingerprint": "5b6ef90f9402fbab40917530263ba5b9e77c84bb6a5e0ca73d53a25cbd3d28dd",
+    "counts": {
+      "assets": 6,
+      "chunks": 12,
+      "associations": 3,
+      "anomalies": 3
+    },
+    "edges": 18,
+    "vectors": 11,
+    "skipped_vectors": [
+      {
+        "chunk_id": "chunk:f3d1ed53a94f37a747d1aabdac54e7504e7e31a46f629ff2572dd8b1462b0124",
+        "reason": "RF window must contain at least four finite values"
+      }
+    ],
+    "encoder_id": "rf-relative-spectrum-17-v1",
+    "dimension": 17,
+    "metric": "cosine",
+    "input_sha256": {
+      "assets.jsonl": "5297525b1e7e91a10f005643b7a232ce8d12ffaa3230b203cd684d197204e2ca",
+      "chunks.jsonl": "16ac7eb090f72df2028fdbaf0086255eb9d99199eb9eb0a92b92e43c2959dfe3",
+      "associations.jsonl": "51762b007f18ab5f3a7d73528cfd3eef5f5f16ffdf9b0b8584a997c785cd7d2b",
+      "anomalies.jsonl": "0eb208e763b3d973f4fd7a48fd3001444103dafb8217f31f4b71cc1880b33a4d"
+    },
+    "implementation_sha256": {
+      "api.py": "bd26e43059f906fb6fc840cf2c62cc97339124fce61586a000c9dde954f5f746",
+      "contract.py": "043f9a87427d005761ea48ea9313cc257c90902e66833ef9ea3b24f192ae1b54",
+      "rf.py": "5525e82c65841c1aae34008ad76c72d873ab4062e32fa7851e2e9f9dbb4c86a4",
+      "store.py": "04d957e5728bd1c399c52c583daaa09088b38d6237de1318d538ee1ee15deb3f",
+      "__init__.py": "ffa68a205c2fc5d58e7523332a1d60bb76a62c0a2c601d1f161ce348db5cb3d8"
+    },
+    "schemas_sha256": {
+      "multimodal_asset.v1.schema.json": "1bc1ee336bd5ee1b158c0b64edd8e676f6ce8c4a0298bf31c3d2d17790f84d71",
+      "multimodal_chunk.v1.schema.json": "4b6fff4daaaa229d2578628483b0260f74d96082150ff4e7a502089d1172669d",
+      "multimodal_association.v1.schema.json": "c07b96ba6b23340f9f21713e04ecdc30f0648593e6a196ac0fce422a679b7264"
+    },
+    "raw_payloads_verified": true,
+    "scope": "one immutable bundle snapshot; no trained model or physical entity resolution",
+    "reused": false
+  },
+  "repeat_reused": true,
+  "retrieved_nodes": 7,
+  "retrieved_batch_records": 6,
+  "nearest_distance": 0.0,
+  "run_directory": "data/staging/local-rf-pilot/run-64ab845edefc483193a1df8882b7fd36",
+  "retrieval_home": "data/staging/local-rf-pilot/run-64ab845edefc483193a1df8882b7fd36/retrieval",
+  "evidence_sha256": {
+    "recipe.yaml": "072c0de18a9b25b665f78e0e449326b7573dfbb9edc462a22e3545b4840abdf8",
+    "input.jsonl": "636024e97c19f2ec8e6f7d581230851a62d7cc26037ddf7e74e31c0a5cf0e9de",
+    "cleaned.jsonl": "0bc064a988f9e731193fee0143e6533b3c8e846af1fbbc567856d41ed0a34e7e",
+    "cleaning.log": "7f42e84a535e209c1726148e3a8177f488dcf559cb8abcfc6c9b4f85c7bae549",
+    "retrieval_result.json": "fc663af1a1eb2c1f740458ae800a36b50428a1adf18ec8cbdf6aea5cd26094d6"
+  },
+  "synthetic_input_sha256": {
+    "90000H_0.csv": "61d0fe7bf6403fee5870366fcc67f23799be4a5ce8b8b48b121841cf75215dce",
+    "90000L_0.csv": "61d0fe7bf6403fee5870366fcc67f23799be4a5ce8b8b48b121841cf75215dce",
+    "90001H_0.csv": "26371711cba436af4b3795c169706f2273ab5a10e635e060861bc0b5171f4eab",
+    "90001L_0.csv": "26371711cba436af4b3795c169706f2273ab5a10e635e060861bc0b5171f4eab",
+    "90002H_0.csv": "ac46263c0e14959075d8ad1d6aabca6ffce3ba77fa45130b9c3edf8dce1b1cdf",
+    "90002L_0.csv": "93144c56a8842b3accce77f1c1ff6f1418795ddc6640c58f20c882d27015fd78"
+  },
+  "runner_sha256": "86f228564e725f6ac74c6c88d3ba1308994e5a0ae89b842e3dabf783df2374be",
+  "cleaning_wrapper_sha256": "f627c9dd4ca28bc05a4ecd5f7c995b816363d92a34c374fc21908c5bd2733a09",
+  "validation": {
+    "command": "RUN_DJ_INTEGRATION=1 uv run --all-groups --locked python scripts/run_all.py",
+    "tests_passed": 33,
+    "tests_skipped": 0,
+    "offline_governance_rebuild": true,
+    "ruff_check": "PASS",
+    "uv_locked_sync_dry_run": "Would make no changes",
+    "local_verification_log_sha256": "1cd5a34814e4611003b61ca5962ebdd1402d07a8ec6151cec187855d472195de"
+  },
+  "limits": [
+    "No server actions in this run",
+    "No raw video, RF or pointcloud original dataset reproduction",
+    "No trained embeddings or LLM-generated relations",
+    "No physical drone identity benchmark",
+    "One bundle snapshot per home; not multi-batch aggregation"
+  ]
+}

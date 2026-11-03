@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-10-27T15:06:44Z",
+  "generated_at": "2026-11-03T00:43:48Z",
   "models_imported": 4,
   "datasets_imported": 3,
   "evidence_count": 36,
   "source_count": 25,
   "relation_count": 29,
   "conflict_count": 2,
-  "delivery_file_count": 127,
-  "delivery_total_bytes": 905111,
+  "delivery_file_count": 195,
+  "delivery_total_bytes": 786071272,
   "model_progress": [
     {
       "厂商": "DJI",
@@ -177,7 +177,7 @@
         "unmapped_modalities": [
           "Text Metadata"
         ],
-        "imported_at": "2026-10-27T15:06:44Z"
+        "imported_at": "2026-11-03T00:43:46Z"
       }
     },
     {
@@ -242,7 +242,7 @@
         "unmapped_modalities": [
           "Text Metadata"
         ],
-        "imported_at": "2026-10-27T15:06:44Z"
+        "imported_at": "2026-11-03T00:43:46Z"
       }
     },
     {
@@ -369,7 +369,7 @@
           "LiDAR",
           "Text Metadata"
         ],
-        "imported_at": "2026-10-27T15:06:44Z"
+        "imported_at": "2026-11-03T00:43:46Z"
       }
     }
   ],

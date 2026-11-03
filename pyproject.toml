@@ -9,11 +9,18 @@ dependencies = [
   "fastapi>=0.162.0",
   "jsonschema>=4.26.0",
   "lancedb>=0.40.0",
+  "numpy>=2.5.4",
   "pyarrow>=26.0.0",
   "uvicorn>=0.54.0",
 ]
 
 [dependency-groups]
+cleaning = [
+    "pillow>=13.0.0",
+    "py-data-juicer==1.6.1",
+    "ray==2.59.0",
+    "torch==2.8.0",
+]
 dev = [
   "httpx>=0.28.1",
   "ruff>=0.8.0",

@@ -15,7 +15,7 @@ MAX_RECORD_BYTES = 2 * 1024 * 1024
 def checked_home(home: Path) -> Path:
     home = home.resolve()
     protected = [ROOT / name for name in (
-        "datasets", "data/raw", "data/curated", "data/records", "data/normalized", "data/manifests",
+        "datasets", "raw-data", "data/raw", "data/curated", "data/records", "data/normalized", "data/manifests",
         "data/reports", "configs", "schemas", "templates", "scripts", "tests", "docs", ".git", ".agents", ".codex",
     )]
     if home == ROOT or any(home.is_relative_to(path) or path.is_relative_to(home) for path in protected):
