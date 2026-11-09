@@ -1,0 +1,184 @@
+{
+  "scope": "JSONL structural audit only; raw payloads and upstream processing not reproduced",
+  "datasets": {
+    "Anti-UAV300": {
+      "files": {
+        "assets": {
+          "rows": 1272,
+          "size_bytes": 1386257,
+          "sha256": "bf578e9d4224c415f36c73650b86c6e71561a6cf7400368f49d39e2b39c2165b"
+        },
+        "chunks": {
+          "rows": 593802,
+          "size_bytes": 468236592,
+          "sha256": "47c037b1035cf9d0dd8e1f2286dc2ef1340b58caf41c9b2d1e78e3c8cc70a35e"
+        },
+        "associations": {
+          "rows": 296901,
+          "size_bytes": 234911561,
+          "sha256": "f8078462a22ceaad267e1ae98e08e106e027706f4eb2c66c576e1e498cb94667"
+        },
+        "anomalies": {
+          "rows": 869,
+          "size_bytes": 136370,
+          "sha256": "509cdd3ff9f9918f47e9c572377346e676d1fe3ce20eb139c84f69fb3487be94"
+        }
+      },
+      "quality_flags": {
+        "assets": {},
+        "chunks": {
+          "BBOX_OUT_OF_BOUNDS": 445
+        },
+        "associations": {
+          "BBOX_OUT_OF_BOUNDS": 424
+        },
+        "anomalies": {
+          "BBOX_OUT_OF_BOUNDS": 869
+        }
+      },
+      "issues": {},
+      "association_methods": {
+        "sequence_id_and_frame_index": 296901
+      },
+      "synchronization": {
+        "FRAME_PAIRED_ONLY": 296901
+      },
+      "association_members": {
+        "visible": 296901,
+        "infrared": 296901
+      },
+      "flagged_asset_ids": 0,
+      "flagged_chunk_ids": 445,
+      "asset_modalities": {
+        "visible": 636,
+        "infrared": 636
+      },
+      "source_ids": [
+        "SRC-ANTI-UAV300-0660D26D62"
+      ],
+      "unregistered_source_ids": []
+    },
+    "DroneRF": {
+      "files": {
+        "assets": {
+          "rows": 82,
+          "size_bytes": 75721,
+          "sha256": "51e9034dc003a1bca71af9b7843cd97b01e42c1cbd29722df27dab63a9e6cd7d"
+        },
+        "chunks": {
+          "rows": 82000,
+          "size_bytes": 57276319,
+          "sha256": "8a398616e1f3f051dc9bb6054121b51fbdc212a053169822e9ff00424e823cbf"
+        },
+        "associations": {
+          "rows": 41,
+          "size_bytes": 20326,
+          "sha256": "7f04d6da72f4d48f6366cc7b459bff801832abc603d1cf1e5a5055b07ca3555e"
+        },
+        "anomalies": {
+          "rows": 0,
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "quality_flags": {
+        "assets": {},
+        "chunks": {},
+        "associations": {},
+        "anomalies": {}
+      },
+      "issues": {},
+      "association_methods": {
+        "bui_segment_id": 41
+      },
+      "synchronization": {
+        "UNSPECIFIED": 41
+      },
+      "association_members": {
+        "H": 41,
+        "L": 41
+      },
+      "flagged_asset_ids": 0,
+      "flagged_chunk_ids": 0,
+      "asset_modalities": {
+        "rf": 82
+      },
+      "source_ids": [
+        "SRC-DRONERF-1C11757D5B"
+      ],
+      "unregistered_source_ids": []
+    },
+    "MMAUD": {
+      "files": {
+        "assets": {
+          "rows": 5244,
+          "size_bytes": 5002150,
+          "sha256": "281c07a40d9ed94fd25c02385f91f9605645105cbafca0d8d31b449cbcd64d59"
+        },
+        "chunks": {
+          "rows": 5244,
+          "size_bytes": 2923181,
+          "sha256": "d111d66db480c9472ff1def335d21560ae4f7e6b205fc0d93c5b6840f050f991"
+        },
+        "associations": {
+          "rows": 2426,
+          "size_bytes": 2998086,
+          "sha256": "d620fda88574d8d859c2542746711ab4365c273913175611994aef499dab89a8"
+        },
+        "anomalies": {
+          "rows": 3930,
+          "size_bytes": 611098,
+          "sha256": "ce725c664879723385a0df72a987cc6a6026725f1be96904eb99b659f01e5a53"
+        }
+      },
+      "quality_flags": {
+        "assets": {
+          "EMPTY_ARRAY": 983
+        },
+        "chunks": {
+          "EMPTY_ARRAY": 983
+        },
+        "associations": {
+          "SOURCE_QUALITY_WARNING": 1964
+        },
+        "anomalies": {
+          "EMPTY_ARRAY": 1966,
+          "SOURCE_QUALITY_WARNING": 1964
+        }
+      },
+      "issues": {},
+      "association_methods": {
+        "nearest_timestamp_no_threshold": 2426
+      },
+      "synchronization": {
+        "NOT_CONFIRMED": 2426
+      },
+      "association_members": {
+        "camera": 2426,
+        "lidar_360": 2426,
+        "livox_avia": 2426,
+        "radar": 2426
+      },
+      "absolute_delta_seconds": {
+        "count": 7278,
+        "max": "0.151030",
+        "p50": "0.019372",
+        "p95": "0.049034",
+        "over_0_1_seconds": 7,
+        "over_1_second": 0
+      },
+      "flagged_asset_ids": 983,
+      "flagged_chunk_ids": 983,
+      "asset_modalities": {
+        "camera": 2426,
+        "lidar_360": 794,
+        "livox_avia": 810,
+        "radar": 1214
+      },
+      "source_ids": [
+        "SRC-MMAUD-1896B2B368"
+      ],
+      "unregistered_source_ids": []
+    }
+  }
+}
