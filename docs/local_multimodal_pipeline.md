@@ -1,6 +1,6 @@
 # 本地小样本链路与交接接入
 
-本次以 DroneRF 完成独立环境下的 Data-Juicer CLI → 自定义 reader/切片 → v1 JSONL → RF 特征 → LanceDB → SQLite 关系 → 检索 batch。默认输入是程序生成的合成 CSV，不含真实无人机身份；不是全量数据集验收，也不是 RF 识别效果评估。服务器不可用期间只执行本地工作。
+2026-11-03 在本地用合成 RF CSV 跑通了 Data-Juicer CLI → 自定义 reader/切片 → v1 JSONL → RF 特征 → LanceDB → SQLite 关系 → 检索 batch。该轮验收覆盖合成样本的工程链路。服务器已下载的真实数据范围和完整性见 [服务器数据进度](server_environment.md#数据到位情况)。
 
 ## 直接运行
 

@@ -15,7 +15,7 @@
 - **完整技术说明**：[项目技术报告](docs/reports/project_technical_report.md)
 - **检索平台架构评估**：[Markdown](docs/reports/retrieval_platform_architecture_assessment.md) · [HTML](docs/reports/retrieval_platform_architecture_assessment.html)（Schema、Data-Juicer 交付、建边时机与实施边界）
 - **本地入库与 CRUD（已实现）**：[运行说明与 API](docs/local_lancedb.md)
-- **服务器统一环境与原始存储**：[部署说明](docs/server_environment.md)（Data-Juicer cleaning 依赖组、raw-data、执行入口）
+- **服务器部署与数据进度**：[运行说明](docs/server_environment.md)（已下载的数据范围、SSH 代理桥接、MMAUD 断点续传与代码同步）
 - **本地清洗与向量/关系检索**：[小样本运行说明](docs/local_multimodal_pipeline.md)（真实 Data-Juicer CLI、RF 特征、LanceDB、图扩展 API 与验收边界）
 - **数据集模态比例（仅元数据）**：[HTML 饼图报表](data/reports/dataset_modality_report.html) · [统计口径与重建](docs/dataset_modality_report.md)
 - **后续扩展计划**：[Schema 驱动的大规模、多模态 LanceDB 导入路线图](docs/plans/lancedb_ingestion_roadmap.md)
