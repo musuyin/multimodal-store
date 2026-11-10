@@ -1,0 +1,80 @@
+{
+  "verified_date": "2026-11-10",
+  "server_commit": "9dcc48ffa0fe36959a69745336339f2442aac3be",
+  "DroneRF": {
+    "status": "PASS",
+    "dataset": "DroneRF",
+    "scope": "official BUI 10000 segment 0 L/H; self-query smoke test",
+    "inputs": [
+      {
+        "band": "L",
+        "archive": "RF_Data_10000_L.rar",
+        "archive_sha256": "3fd15c79fa4a605fedb118748661861837e9ca186328d444d90731069f6d49fd",
+        "member": "RF Data_10000_L/10000L_0.csv",
+        "csv_bytes": 96868077,
+        "csv_sha256": "b25c53fd0d251f93b3f35051a687172a56e637f76ccc5b2cd344aeda462f1ead"
+      },
+      {
+        "band": "H",
+        "archive": "RF_Data_10000_H.rar",
+        "archive_sha256": "4d8e329f48d1c3b54847d976ff45f3babc5ca6a2a23178b06160387a4eeb2f12",
+        "member": "RF Data_10000_H/10000H_0.csv",
+        "csv_bytes": 94303625,
+        "csv_sha256": "c37b1deb0cf192241a2eda01cb3e7e399b7a48d841666fe9f291979932ecbc45"
+      }
+    ],
+    "synthetic": false,
+    "cleaning_executed": true,
+    "window_size": 10000,
+    "counts": {
+      "assets": 2,
+      "chunks": 2000,
+      "associations": 1,
+      "anomalies": 0
+    },
+    "vectors": 2000,
+    "edges": 2002,
+    "raw_payloads_verified": true,
+    "repeat_reused": true,
+    "api_exact_input_chunk_hit": true,
+    "api_hit_distance": -1.1920928955078125e-7,
+    "api_source_uri_verified": true,
+    "api_lh_pair_expansion_verified": true,
+    "default_bfs_truncated": true,
+    "default_bfs_includes_other_band_asset": true
+  },
+  "MMAUD": {
+    "status": "PASS_WITH_WARNINGS",
+    "archive": "MMAUD UG2+ val.zip",
+    "archive_sha256": "d2b4424284f3673fa9296b49582d87076db058765db26eeb73c1a2c48cc17c9b",
+    "sequences_inventory": 16,
+    "archive_files": 5244,
+    "inventory_by_modality": {
+      "camera": 2426,
+      "lidar_360": 794,
+      "livox_avia": 810,
+      "radar": 1214
+    },
+    "sampled_payloads": 64,
+    "sampled_by_modality": {
+      "camera": 16,
+      "lidar_360": 16,
+      "livox_avia": 16,
+      "radar": 16
+    },
+    "quality_flags": {
+      "EMPTY_ARRAY": 13
+    },
+    "maximum_sampled_absolute_delta_ms": {
+      "lidar_360": 48.034,
+      "livox_avia": 49.259,
+      "radar": 32.385
+    },
+    "four_way_api_expansions_verified": 16,
+    "edges": 64,
+    "vectors": 0,
+    "payload_hashes_verified_during_import": true,
+    "synchronization": "NOT_CONFIRMED",
+    "scope": "one camera anchor and nearest filename timestamps per sequence; no ground truth or model-quality evaluation"
+  }
+}

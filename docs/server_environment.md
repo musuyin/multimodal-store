@@ -7,10 +7,21 @@
 | 数据 | 服务器上的范围 | 完整性与验收 |
 |---|---|---|
 | DroneRF v1 | 登记的 23 个官方 RAR，合计 4,027,462,446 字节，位于 `raw-data/downloaded/` | **23/23 完整**。服务器逐包重算 SHA-256，与批准清单和迁移记录一致。已有 10000 L/H 的 segment 0 抽检报告。全量 CSV 内容检查及真实 RF 清洗、入库、检索验收待做。 |
-| MMAUD UG2+ | 单个验证集归档 `val.zip`，预期 5,325,448,505 字节，存放在仓库外 `~/dataset-downloads/MMAUD-UG2-val-20261110/` | **验证集下载中**。20:07 确认从 317,719,552 字节的旧断点续传到 325,059,584 字节（6.1%）。下载目标仅覆盖验证集归档，其他 split 不在此任务范围。 |
-| Anti-UAV300 | 项目仓库有数据卡和历史验收记录 | 服务器项目的原始存储和本次检查的受控下载目录里未找到原始视频包，服务器侧完整性待确认。 |
+| MMAUD UG2+ | 验证归档 `~/dataset-downloads/MMAUD-UG2-val-20261110/val.zip`，5,325,448,505 字节 | **验证包完整**。20:23 核对状态为 `complete`，大小、SHA-256 和 ZIP 校验均通过。训练集、测试集及 [MMAUD 完整发布](https://huggingface.co/datasets/Yuan-Shenghai/MMAUD)（约 372.70 GB）不在本次下载范围。 |
+| Anti-UAV300 | 官方 `Anti-UAV-RGBT.zip`，6,037,566,331 字节，任务目录 `~/dataset-downloads/Anti-UAV300-full-20261110/` | 20:44 已写入约 1.45 GB。下载器通过 SSH 桥接按 64 MiB 分段续传，按成员二验收清单核对大小与 SHA-256 后发布到 `files/`。进度查看任务目录下的 `download.log` 和 `partial/`。 |
 
-本地合成 RF 样本的 Data-Juicer、向量入库和关系检索结果见 [小样本验收说明](local_multimodal_pipeline.md)。服务器的真实 RF 数据可用于下一轮小样本验收。
+## 服务器初步验证
+
+- **DroneRF**：从已校验的官方归档抽取 BUI 10000 的 segment 0 L/H。真实 Data-Juicer 清洗、窗口哈希复验、LanceDB 和关系图入库通过，生成 2,000 个窗口及向量、2,002 条边。API 自查询命中原切片，能回溯到原 CSV 并扩展到配对 H 资产。默认图扩展达到 200 节点上限并标记截断。此轮验收覆盖一对信号和自查询，检索质量评测及全量验收待做。
+- **MMAUD**：从 UG2+ 验证包的 16 个序列抽查 64 个真实文件。每个序列从一个相机帧出发，按文件名时间找最近的两路 LiDAR 和雷达记录。16 次 API 扩展均返回该序列的四类资产，13 个空数组保留告警。时间关联保持 `NOT_CONFIRMED`，视觉向量和跨传感器同步待验证。
+
+可审计的计数、原始文件摘要和验收范围见 [服务器初验记录](../data/reports/server_pilot_validation_20261110.json)。合成 RF 示例和真实样本运行入口见 [小样本运行说明](local_multimodal_pipeline.md)。
+
+## Data-Juicer 清洗交付
+
+服务器上的受控使用目录为 `data/staging/datajuicier-delivery-20261110/`，按 Anti-UAV300、DroneRF、MMAUD 分三个子目录。对应本地交付的 12 个 JSONL 文件共 773,577,661 字节，文件大小、记录数及 SHA-256 见 [清洗交付审计](../data/reports/datajuicier_delivery_audit.json)。载荷通过 SSH 传输并在服务器校验，Git 保存清单和验收摘要。
+
+按数据集选择输入目录。现有单个 JSONL 上限为 200,000 条，Anti-UAV300 的切片和关联文件需要分成引用完整的小批次后再入库。交付索引保留原始载荷定位，原始视频、点云和信号文件仍由各自的归档保存。
 
 ## 目录与依赖
 
