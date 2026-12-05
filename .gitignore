@@ -38,6 +38,7 @@ data/samples/**
 !data/samples/.gitkeep
 !data/samples/reproduction_results/
 !data/samples/reproduction_results/*.json
+datajuicier/
 
 # Large local dataset packages and extraction products
 *.zip
@@ -55,3 +56,4 @@ data/samples/**
 *.avi
 *.mov
 *.mkv
+.ruff_cache/

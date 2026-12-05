@@ -1,5 +1,5 @@
 [project]
-name = "drone-data-collector"
+name = "multimodal-store"
 version = "0.1.0"
 description = "Traceable collection, validation, provenance, and governance tooling for drone research data."
 readme = "README.md"

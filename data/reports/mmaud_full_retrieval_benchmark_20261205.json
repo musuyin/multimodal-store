@@ -1,0 +1,926 @@
+{
+  "run_id": "mmaud-full-benchmark.aHHF1v",
+  "recorded_at": "2026-12-05T13:21:39+08:00",
+  "dataset": {
+    "id": "MMAUD",
+    "release_url": "https://huggingface.co/datasets/Yuan-Shenghai/MMAUD",
+    "revision": "ffa73496c533b5c4e37cac5df6c39e9b6747c53a",
+    "source_id": "SRC-MMAUD-83702A3E25",
+    "license_status": "CC-BY-NC-SA-4.0"
+  },
+  "scope": {
+    "archive": "All manifest files checked against their persisted SHA-256 receipts and file signatures. Split recording rehashed in order.",
+    "retrieval": "All released V1 PNG/NPY, V2_V3 extracted WAV, and background noise NPY files processed; ground truth NPY used for payload validation. Inputs without useful vectors remain in coverage counts.",
+    "ros1": "All logical ROS1 bags had file/index metadata checked, including the virtual split bag. ROS message streams were not exhaustively decoded or embedded.",
+    "quality": "Deterministic time and directory reference labels. No independent human judgments of semantic relevance. Inter-sensor clock synchronization NOT_CONFIRMED.",
+    "latency": "Sequential top-10, DB query only. First query excluded from P50/P95, OS cache not intentionally cleared. Offline stages overlapped on the archive drive."
+  },
+  "runtime": {
+    "python": "3.12.3",
+    "lancedb": "0.40.0",
+    "numpy": "2.5.4",
+    "pyarrow": "26.0.0",
+    "camera_gpu": "NVIDIA RTX PRO 4500 Blackwell",
+    "camera_weight_sha256": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+    "camera_weight_source": "https://github.com/openai/CLIP/blob/main/clip/clip.py",
+    "script_sha256": {
+      "archive/run.py": "44858ba0afc458b6fd2c17febe3cd3975e11eee0d59b11101c355489afcc95d3",
+      "audio/run.py": "a4e8365314874629f5ff194c38527339c4b29f60448b1b1a16df8bb0914da0d7",
+      "camera/run.py": "3ba9e1ef9c23ae09832e9cd49ffd354188f1ea1685a5c320c3c544a23d165f66",
+      "arrays/run.py": "b2df02b1cae5349da23d5c1e769897ab7a4ac828d157cb7990ad7d925cfb6e4b",
+      "evaluation/run.py": "59d28a21a6073e175fffa5510af652aa9520eb210abea893ce7fe3a72e5d793e",
+      "graph/run.py": "56f3c86d1920d346601d219ce8f180811dfac8ad6eafa15e9aea7194c7cd79bb"
+    }
+  },
+  "coverage": {
+    "released_extracted_media_files": 83402,
+    "released_extracted_media_bytes": 92744593426,
+    "vector_rows": 46664
+  },
+  "archive": {
+    "revision": "ffa73496c533b5c4e37cac5df6c39e9b6747c53a",
+    "manifest_files": 83488,
+    "manifest_bytes": 372697119054,
+    "download_sha256_receipts_matching_current_file_signature": 83488,
+    "partial_files": 0,
+    "manifest_and_receipts_seconds": 2.147,
+    "ros1_bag_indexes_checked": 25,
+    "ros1_bag_indexes_failed": {},
+    "ros1_bag_index_details": {
+      "V1/ground_truth/Avata.bag": {
+        "index_position": 844638,
+        "connections": 5,
+        "chunks": 1,
+        "indexed_messages": 6526,
+        "first_last_chunk_compression": [
+          "none"
+        ],
+        "bytes": 852043
+      },
+      "V1/ground_truth/M300.bag": {
+        "index_position": 515178,
+        "connections": 5,
+        "chunks": 1,
+        "indexed_messages": 3942,
+        "first_last_chunk_compression": [
+          "none"
+        ],
+        "bytes": 522583
+      },
+      "V1/ground_truth/Mavic2.bag": {
+        "index_position": 626358,
+        "connections": 5,
+        "chunks": 1,
+        "indexed_messages": 4814,
+        "first_last_chunk_compression": [
+          "none"
+        ],
+        "bytes": 633763
+      },
+      "V1/ground_truth/Mavic3.bag": {
+        "index_position": 474378,
+        "connections": 5,
+        "chunks": 1,
+        "indexed_messages": 3622,
+        "first_last_chunk_compression": [
+          "none"
+        ],
+        "bytes": 481783
+      },
+      "V1/ground_truth/Pham4.bag": {
+        "index_position": 581988,
+        "connections": 5,
+        "chunks": 1,
+        "indexed_messages": 4466,
+        "first_last_chunk_compression": [
+          "none"
+        ],
+        "bytes": 589393
+      },
+      "V1/rosbag/Avata.bag": {
+        "index_position": 21163810783,
+        "connections": 10,
+        "chunks": 13439,
+        "indexed_messages": 92542,
+        "first_last_chunk_compression": [
+          "bz2"
+        ],
+        "bytes": 21165891880
+      },
+      "V1/rosbag/M300.bag": {
+        "index_position": 15495187116,
+        "connections": 10,
+        "chunks": 10192,
+        "indexed_messages": 67253,
+        "first_last_chunk_compression": [
+          "bz2"
+        ],
+        "bytes": 15496777633
+      },
+      "V1/rosbag/Mavic2.bag": {
+        "index_position": 15141867860,
+        "connections": 10,
+        "chunks": 8609,
+        "indexed_messages": 66018,
+        "first_last_chunk_compression": [
+          "bz2"
+        ],
+        "bytes": 15143247917
+      },
+      "V1/rosbag/Mavic3.bag": {
+        "index_position": 11883036017,
+        "connections": 10,
+        "chunks": 5979,
+        "indexed_messages": 51828,
+        "first_last_chunk_compression": [
+          "bz2"
+        ],
+        "bytes": 11884036858
+      },
+      "V1/rosbag/Pham4.bag": {
+        "index_position": 14191536109,
+        "connections": 10,
+        "chunks": 9199,
+        "indexed_messages": 61922,
+        "first_last_chunk_compression": [
+          "bz2"
+        ],
+        "bytes": 14192967166
+      },
+      "V2_V3/ground_truth/calibration.bag": {
+        "index_position": 533830,
+        "connections": 4,
+        "chunks": 1,
+        "indexed_messages": 3690,
+        "first_last_chunk_compression": [
+          "none"
+        ],
+        "bytes": 540761
+      },
+      "V2_V3/ground_truth/m300s1.bag": {
+        "index_position": 2113398,
+        "connections": 4,
+        "chunks": 3,
+        "indexed_messages": 14850,
+        "first_last_chunk_compression": [
+          "none"
+        ],
+        "bytes": 2120593
+      },
+      "V2_V3/ground_truth/m300s2.bag": {
+        "index_position": 4224307,
+        "connections": 4,
+        "chunks": 5,
+        "indexed_messages": 29765,
+        "first_last_chunk_compression": [
+          "none"
+        ],
+        "bytes": 4231766
+      },
+      "V2_V3/ground_truth/m30s1.bag": {
+        "index_position": 5094030,
+        "connections": 4,
+        "chunks": 6,
+        "indexed_messages": 35910,
+        "first_last_chunk_compression": [
+          "none"
+        ],
+        "bytes": 5101621
+      },
+      "V2_V3/ground_truth/m30s2.bag": {
+        "index_position": 2215711,
+        "connections": 4,
+        "chunks": 3,
+        "indexed_messages": 15573,
+        "first_last_chunk_compression": [
+          "none"
+        ],
+        "bytes": 2222906
+      },
+      "V2_V3/ground_truth/m3e.bag": {
+        "index_position": 9682761,
+        "connections": 4,
+        "chunks": 12,
+        "indexed_messages": 68330,
+        "first_last_chunk_compression": [
+          "none"
+        ],
+        "bytes": 9691144
+      },
+      "V2_V3/ground_truth/p4s1.bag": {
+        "index_position": 4207760,
+        "connections": 4,
+        "chunks": 5,
+        "indexed_messages": 29648,
+        "first_last_chunk_compression": [
+          "none"
+        ],
+        "bytes": 4215219
+      },
+      "V2_V3/ground_truth/p4s2.bag": {
+        "index_position": 5003903,
+        "connections": 4,
+        "chunks": 6,
+        "indexed_messages": 35273,
+        "first_last_chunk_compression": [
+          "none"
+        ],
+        "bytes": 5011494
+      },
+      "V2_V3/rosbag/m300s1.bag": {
+        "index_position": 14841707624,
+        "connections": 10,
+        "chunks": 9236,
+        "indexed_messages": 61064,
+        "first_last_chunk_compression": [
+          "bz2"
+        ],
+        "bytes": 14843146837
+      },
+      "V2_V3/rosbag/m300s2.bag": {
+        "index_position": 21315995963,
+        "connections": 10,
+        "chunks": 14153,
+        "indexed_messages": 94116,
+        "first_last_chunk_compression": [
+          "bz2"
+        ],
+        "bytes": 21318200348
+      },
+      "V2_V3/rosbag/m30s1.bag": {
+        "index_position": 29738601794,
+        "connections": 10,
+        "chunks": 18113,
+        "indexed_messages": 121715,
+        "first_last_chunk_compression": [
+          "bz2"
+        ],
+        "bytes": 29741392899
+      },
+      "V2_V3/rosbag/m30s2.bag": {
+        "index_position": 12688411899,
+        "connections": 10,
+        "chunks": 7877,
+        "indexed_messages": 52557,
+        "first_last_chunk_compression": [
+          "bz2"
+        ],
+        "bytes": 12689645548
+      },
+      "V2_V3/rosbag/m3e.bag": {
+        "index_position": 54737433310,
+        "connections": 10,
+        "chunks": 25640,
+        "indexed_messages": 217329,
+        "first_last_chunk_compression": [
+          "bz2"
+        ],
+        "bytes": 54741641003
+      },
+      "V2_V3/rosbag/p4s1.bag": {
+        "index_position": 28363326894,
+        "connections": 10,
+        "chunks": 12988,
+        "indexed_messages": 112214,
+        "first_last_chunk_compression": [
+          "bz2"
+        ],
+        "bytes": 28365479507
+      },
+      "V2_V3/rosbag/p4s2.bag": {
+        "index_position": 31905578431,
+        "connections": 10,
+        "chunks": 15150,
+        "indexed_messages": 123830,
+        "first_last_chunk_compression": [
+          "bz2"
+        ],
+        "bytes": 31908045668
+      }
+    },
+    "split_reassembled_sha256": "7d2b07010696ee5cbafc5be3cdbdfef5d8e79b20ffa30050d073b2d15237e733",
+    "split_bytes_read": 54741641003,
+    "split_sha256_seconds": 234.88
+  },
+  "camera": {
+    "revision": "ffa73496c533b5c4e37cac5df6c39e9b6747c53a",
+    "model": "OpenAI CLIP ViT-B/32",
+    "dimension": 512,
+    "archive_bytes_processed": 73545359906,
+    "present_frames_verified_and_encoded": 33200,
+    "expected_frames": 33200,
+    "frames_contributing_to_index": 33100,
+    "covered_sequences": 5,
+    "window_seconds": 1,
+    "vector_rows": 1113,
+    "expected_nonempty_windows": 1113,
+    "windows_with_all_expected_frames": 1113,
+    "vector_table_bytes": 4264502,
+    "verify_encode_write_seconds": 892.01,
+    "held_out_queries": 100,
+    "query_p50_ms": 1.91,
+    "query_p95_ms": 2.495,
+    "same_window_top10": 100,
+    "same_sequence_top10": 100
+  },
+  "audio": {
+    "revision": "ffa73496c533b5c4e37cac5df6c39e9b6747c53a",
+    "covered_files": 28,
+    "sequences": 7,
+    "input_bytes": 2303022640,
+    "audio_hours_across_tracks": 3.3319,
+    "window_seconds": 2,
+    "encoding": "64D normalized log spectral power, deterministic, acoustic similarity",
+    "vector_rows": 6008,
+    "skipped_uninformative_windows": 0,
+    "storage_bytes": 1685497,
+    "verify_encode_write_seconds": 14.05,
+    "queries": 84,
+    "self_top10_hits": 84,
+    "cross_track_same_sequence_top10": 81,
+    "cross_track_nominal_time_within_2sec_top10": 71,
+    "cross_track_p50_ms": 3.514,
+    "cross_track_p95_ms": 6.836,
+    "synchronization": "NOT_CONFIRMED",
+    "tracks": [
+      {
+        "path": "V2_V3/audio/m300s1/1.wav",
+        "frames": 11223439,
+        "sha256": "406704ac697cf7cc52e72fc053153c2bab2f6c7b379523bc3e23f96cfb47fd73"
+      },
+      {
+        "path": "V2_V3/audio/m300s1/2.wav",
+        "frames": 11223425,
+        "sha256": "dd6f143c86bda602017064596fd8b115ae83b63fd8a80dbb997c282d5b6d0df1"
+      },
+      {
+        "path": "V2_V3/audio/m300s1/3.wav",
+        "frames": 11223936,
+        "sha256": "60351c57ce4759eb376545db4ea753732d5d2fd9496b5990456ba3e5ba636562"
+      },
+      {
+        "path": "V2_V3/audio/m300s1/4.wav",
+        "frames": 11223403,
+        "sha256": "fd1a1dff5680aae37b8692a7cba8a862ea27882837dc7e7998ca06e0d1abb226"
+      },
+      {
+        "path": "V2_V3/audio/m300s2/1.wav",
+        "frames": 17315218,
+        "sha256": "e69f7accc16d358b74e8dba3830758c484ad74453403fcbf555334c5b3273985"
+      },
+      {
+        "path": "V2_V3/audio/m300s2/2.wav",
+        "frames": 17315218,
+        "sha256": "eec54acd3a0cf5bee9ef046ae34664c633c7dd6cac8e5aa42260a0340488c48e"
+      },
+      {
+        "path": "V2_V3/audio/m300s2/3.wav",
+        "frames": 17315712,
+        "sha256": "b2f44968b6999aa826707308a37d7010f4e495060175a719a5840051655f18e6"
+      },
+      {
+        "path": "V2_V3/audio/m300s2/4.wav",
+        "frames": 17315106,
+        "sha256": "35a9f5275d83bd44de38289724eb73b99051c412a0bca554b08cf15c361af2b1"
+      },
+      {
+        "path": "V2_V3/audio/m30s1/1.wav",
+        "frames": 22409856,
+        "sha256": "5d4932a7a908a7707062194189fe627327875d4cee8b9a0f1721bd5a464829d9"
+      },
+      {
+        "path": "V2_V3/audio/m30s1/2.wav",
+        "frames": 22409788,
+        "sha256": "9ad7941f62ffb5b84282d68d785af01258708c7f209ce834f91bee3726580db1"
+      },
+      {
+        "path": "V2_V3/audio/m30s1/3.wav",
+        "frames": 22409076,
+        "sha256": "daf9aaf9fdb72be49f2759b19dcec759f1ecf13b5a02c4c46432acdb662b08f2"
+      },
+      {
+        "path": "V2_V3/audio/m30s1/4.wav",
+        "frames": 22409793,
+        "sha256": "f5483b4bc4ed2f12b2b6d4006db32dabc0ffeac6ef648599dcec4d8a9dbc77d6"
+      },
+      {
+        "path": "V2_V3/audio/m30s2/1.wav",
+        "frames": 9675648,
+        "sha256": "1cae54de3edb23d629d4c4965dba1323bfc566431ff3c4bb37d1e17115a115d4"
+      },
+      {
+        "path": "V2_V3/audio/m30s2/2.wav",
+        "frames": 9675596,
+        "sha256": "378231855d61ce20e4d42171a324c28c08a97e83cb68163387f3f88bcc5c2a18"
+      },
+      {
+        "path": "V2_V3/audio/m30s2/3.wav",
+        "frames": 9674706,
+        "sha256": "66f610a02362c1639f808e68f75f744d92b61fcf87c24c1e7da18d2e5295aa88"
+      },
+      {
+        "path": "V2_V3/audio/m30s2/4.wav",
+        "frames": 9675648,
+        "sha256": "9045321890fc2c5a6b59ac0a0c13dc18e6b51e273b2951c3dbaef79ac5481335"
+      },
+      {
+        "path": "V2_V3/audio/m3e/1.wav",
+        "frames": 39953664,
+        "sha256": "c642538bce1820f105528517cf368755be5b245d292adad98bb93b5ac09dea87"
+      },
+      {
+        "path": "V2_V3/audio/m3e/2.wav",
+        "frames": 39954648,
+        "sha256": "5d68e78137647468ce31fea97c3301773422e324b7acb5b0f2d49f26ef1735bc"
+      },
+      {
+        "path": "V2_V3/audio/m3e/3.wav",
+        "frames": 39953500,
+        "sha256": "89dd8a2e7a8f106ad72ac4fedec4995aa7d1224f943c47671790e1a7054f37d0"
+      },
+      {
+        "path": "V2_V3/audio/m3e/4.wav",
+        "frames": 39953636,
+        "sha256": "1c705f5f5d1c547d7f0c78ceacac1ecaab91ca78adf02257cd17d343355556f9"
+      },
+      {
+        "path": "V2_V3/audio/p4s1/1.wav",
+        "frames": 20618551,
+        "sha256": "9e8a3ba0e3e5a425a83d9de42b0ca68699db100ccd6bd323f8c65792d2465c1d"
+      },
+      {
+        "path": "V2_V3/audio/p4s1/2.wav",
+        "frames": 20618429,
+        "sha256": "63f2953f3dba8ab10261f4e4e972b863a5aef38ef1502ca08fd3a4fe39495bcb"
+      },
+      {
+        "path": "V2_V3/audio/p4s1/3.wav",
+        "frames": 20618085,
+        "sha256": "cc9d7ed37806253cff17ed0323aadfc7bdfca1915786a75acc71465b98f14a06"
+      },
+      {
+        "path": "V2_V3/audio/p4s1/4.wav",
+        "frames": 20618496,
+        "sha256": "611ae9371e1475534d915c422e27996fd1d8e7ae7e9a2b671818b006a6c5999f"
+      },
+      {
+        "path": "V2_V3/audio/p4s2/1.wav",
+        "frames": 22742959,
+        "sha256": "e3471e39b595249276b9c019bff28f1e91ed443e7708ef8c7632a4dbcbf708ae"
+      },
+      {
+        "path": "V2_V3/audio/p4s2/2.wav",
+        "frames": 22742752,
+        "sha256": "f6810155a2d039942fabdf3b3771edbe6a7b8fa1b6205d3ed9ba34d8619e86f0"
+      },
+      {
+        "path": "V2_V3/audio/p4s2/3.wav",
+        "frames": 22742280,
+        "sha256": "4d60ed5f943b8f727d82d63e8109b282568b5ea2aba42427bead08c3a9ef0a96"
+      },
+      {
+        "path": "V2_V3/audio/p4s2/4.wav",
+        "frames": 22742784,
+        "sha256": "1a695c0e7b2d69717d25aded96e5f77e6a080cd39129ddc60baeb9041fd961b7"
+      }
+    ]
+  },
+  "arrays": {
+    "revision": "ffa73496c533b5c4e37cac5df6c39e9b6747c53a",
+    "arrays_checked": 50174,
+    "modality_groups": {
+      "ground_truth": {
+        "files": 5212,
+        "bytes": 792224,
+        "vectors": 0,
+        "exceptions": {},
+        "array_shapes_by_last_dimension": {
+          "[3]": 5212
+        },
+        "seconds": 4.503
+      },
+      "radar_enhance_pcl": {
+        "files": 16618,
+        "bytes": 136377632,
+        "vectors": 16618,
+        "exceptions": {},
+        "array_shapes_by_last_dimension": {
+          "[3]": 16618
+        },
+        "seconds": 23.874
+      },
+      "livox_avia": {
+        "files": 11078,
+        "bytes": 6382345984,
+        "vectors": 5663,
+        "exceptions": {
+          "uninformative": 5415
+        },
+        "array_shapes_by_last_dimension": {
+          "[3]": 11078
+        },
+        "seconds": 96.346
+      },
+      "lidar_360": {
+        "files": 10678,
+        "bytes": 5319339776,
+        "vectors": 10678,
+        "exceptions": {},
+        "array_shapes_by_last_dimension": {
+          "[3]": 10678
+        },
+        "seconds": 58.99
+      },
+      "background_noise": {
+        "files": 6588,
+        "bytes": 5057355264,
+        "vectors": 6584,
+        "exceptions": {
+          "empty": 4
+        },
+        "array_shapes_by_last_dimension": {
+          "[4]": 6588
+        },
+        "seconds": 70.729
+      }
+    },
+    "elapsed_seconds": 254.459,
+    "descriptor": "21D XYZ distribution statistics and 64D background spectral descriptors; ground truth payload validation only"
+  },
+  "retrieval": {
+    "k": 10,
+    "archive_revision": "ffa73496c533b5c4e37cac5df6c39e9b6747c53a",
+    "formulas": {
+      "hit_at_k": "number of queries with at least one labeled hit in first K / number of evaluated queries",
+      "precision_at_k": "number of labeled hits in first K / (K * number of queries)",
+      "macro_recall_at_k": "mean across queries of |topK intersect labels| / |labels|",
+      "ann_exact_recall_at_k": "sum across queries of |ANN-topK intersect exact-topK| / sum of exact-topK counts"
+    },
+    "labels": "Timestamp-derived or grouping-based proxy relevance, not human-labeled semantic relevance.",
+    "rankings": [
+      {
+        "queries": 100,
+        "exact": {
+          "hit_at_10_count": 100,
+          "hit_at_10_denominator": 100,
+          "hit_at_1_count": 55,
+          "label_recall_at_10_macro": 1.0,
+          "label_precision_at_10": 0.1,
+          "relevant_hits_total": 100,
+          "retrieved_slots_total": 1000,
+          "p50_ms": 5.4,
+          "p95_ms": 6.722
+        },
+        "ann": {
+          "hit_at_10_count": 100,
+          "hit_at_10_denominator": 100,
+          "hit_at_1_count": 55,
+          "label_recall_at_10_macro": 1.0,
+          "label_precision_at_10": 0.1,
+          "relevant_hits_total": 100,
+          "retrieved_slots_total": 1000,
+          "p50_ms": 10.979,
+          "p95_ms": 12.586
+        },
+        "ann_agreement_with_exact_at_10": {
+          "overlap": 1000,
+          "exact_neighbors": 1000,
+          "micro_recall": 1.0
+        },
+        "name": "camera",
+        "vector_rows": 1113,
+        "gold_definition": "Single known 1-second window, held-out query frame excluded from index pooling.",
+        "index": {
+          "index_type": "IVF_PQ",
+          "metric": "cosine",
+          "partitions": 8,
+          "nprobes": 4,
+          "refine_factor": 8,
+          "dimensions": 512,
+          "pq_subvectors": 64
+        },
+        "index_seconds": 0.214,
+        "exact_workload_seconds": 0.618,
+        "per_query_evidence_sha256": "7564cf6974b21d0ccbe84d4c7270158de87f151133f6b42ce8b9ab1b615f5bb3"
+      },
+      {
+        "queries": 84,
+        "exact": {
+          "hit_at_10_count": 71,
+          "hit_at_10_denominator": 84,
+          "hit_at_1_count": 49,
+          "label_recall_at_10_macro": 0.23545,
+          "label_precision_at_10": 0.211905,
+          "relevant_hits_total": 178,
+          "retrieved_slots_total": 840,
+          "p50_ms": 4.388,
+          "p95_ms": 5.313
+        },
+        "ann": {
+          "hit_at_10_count": 68,
+          "hit_at_10_denominator": 84,
+          "hit_at_1_count": 46,
+          "label_recall_at_10_macro": 0.222222,
+          "label_precision_at_10": 0.2,
+          "relevant_hits_total": 168,
+          "retrieved_slots_total": 840,
+          "p50_ms": 3.777,
+          "p95_ms": 4.596
+        },
+        "ann_agreement_with_exact_at_10": {
+          "overlap": 793,
+          "exact_neighbors": 840,
+          "micro_recall": 0.944048
+        },
+        "name": "audio",
+        "vector_rows": 6008,
+        "gold_definition": "Other recording in same sequence and nominal clip start within ±2 seconds; device synchronization NOT_CONFIRMED.",
+        "index": {
+          "index_type": "IVF_PQ",
+          "metric": "cosine",
+          "partitions": 15,
+          "nprobes": 4,
+          "refine_factor": 8,
+          "dimensions": 64,
+          "pq_subvectors": 8
+        },
+        "index_seconds": 0.137,
+        "exact_workload_seconds": 0.425,
+        "per_query_evidence_sha256": "ad8db12be3891d037a2c52e4e3711edf5d063869d68c10a1fde3582cb9280c81"
+      },
+      {
+        "queries": 100,
+        "exact": {
+          "hit_at_10_count": 1,
+          "hit_at_10_denominator": 100,
+          "hit_at_1_count": 0,
+          "label_recall_at_10_macro": 0.003333,
+          "label_precision_at_10": 0.001,
+          "relevant_hits_total": 1,
+          "retrieved_slots_total": 1000,
+          "p50_ms": 4.745,
+          "p95_ms": 5.536
+        },
+        "ann": {
+          "hit_at_10_count": 1,
+          "hit_at_10_denominator": 100,
+          "hit_at_1_count": 0,
+          "label_recall_at_10_macro": 0.003333,
+          "label_precision_at_10": 0.001,
+          "relevant_hits_total": 1,
+          "retrieved_slots_total": 1000,
+          "p50_ms": 5.528,
+          "p95_ms": 6.383
+        },
+        "ann_agreement_with_exact_at_10": {
+          "overlap": 997,
+          "exact_neighbors": 1000,
+          "micro_recall": 0.997
+        },
+        "name": "lidar_360",
+        "vector_rows": 10678,
+        "gold_definition": "Same sequence and same sensor within ±200 ms by released filename timestamp; exclude input file.",
+        "index": {
+          "index_type": "IVF_PQ",
+          "metric": "cosine",
+          "partitions": 26,
+          "nprobes": 4,
+          "refine_factor": 8,
+          "dimensions": 21,
+          "pq_subvectors": 7
+        },
+        "index_seconds": 0.169,
+        "exact_workload_seconds": 0.523,
+        "reference_eligible_gallery_rows": 10644,
+        "per_query_evidence_sha256": "7fde4dc5150df95fdb68cc4826af3bb827fbad29329351d969e5ac9ffc8b6a59"
+      },
+      {
+        "queries": 100,
+        "exact": {
+          "hit_at_10_count": 58,
+          "hit_at_10_denominator": 100,
+          "hit_at_1_count": 20,
+          "label_recall_at_10_macro": 0.379167,
+          "label_precision_at_10": 0.097,
+          "relevant_hits_total": 97,
+          "retrieved_slots_total": 1000,
+          "p50_ms": 4.744,
+          "p95_ms": 5.427
+        },
+        "ann": {
+          "hit_at_10_count": 58,
+          "hit_at_10_denominator": 100,
+          "hit_at_1_count": 20,
+          "label_recall_at_10_macro": 0.379167,
+          "label_precision_at_10": 0.097,
+          "relevant_hits_total": 97,
+          "retrieved_slots_total": 1000,
+          "p50_ms": 4.788,
+          "p95_ms": 5.48
+        },
+        "ann_agreement_with_exact_at_10": {
+          "overlap": 1000,
+          "exact_neighbors": 1000,
+          "micro_recall": 1.0
+        },
+        "name": "livox_avia",
+        "vector_rows": 5663,
+        "gold_definition": "Same sequence and same sensor within ±200 ms by released filename timestamp; exclude input file.",
+        "index": {
+          "index_type": "IVF_PQ",
+          "metric": "cosine",
+          "partitions": 14,
+          "nprobes": 4,
+          "refine_factor": 8,
+          "dimensions": 21,
+          "pq_subvectors": 7
+        },
+        "index_seconds": 0.081,
+        "exact_workload_seconds": 0.525,
+        "reference_eligible_gallery_rows": 5506,
+        "per_query_evidence_sha256": "3dee6b87d0f2ca046c5d774c44bf80d531b1cc8d533013e60a6407c3de630bb0"
+      },
+      {
+        "queries": 100,
+        "exact": {
+          "hit_at_10_count": 100,
+          "hit_at_10_denominator": 100,
+          "hit_at_1_count": 99,
+          "label_recall_at_10_macro": 0.599,
+          "label_precision_at_10": 0.287,
+          "relevant_hits_total": 287,
+          "retrieved_slots_total": 1000,
+          "p50_ms": 5.925,
+          "p95_ms": 6.668
+        },
+        "ann": {
+          "hit_at_10_count": 100,
+          "hit_at_10_denominator": 100,
+          "hit_at_1_count": 99,
+          "label_recall_at_10_macro": 0.599,
+          "label_precision_at_10": 0.287,
+          "relevant_hits_total": 287,
+          "retrieved_slots_total": 1000,
+          "p50_ms": 5.906,
+          "p95_ms": 6.668
+        },
+        "ann_agreement_with_exact_at_10": {
+          "overlap": 997,
+          "exact_neighbors": 1000,
+          "micro_recall": 0.997
+        },
+        "name": "radar_enhance_pcl",
+        "vector_rows": 16618,
+        "gold_definition": "Same sequence and same sensor within ±200 ms by released filename timestamp; exclude input file.",
+        "index": {
+          "index_type": "IVF_PQ",
+          "metric": "cosine",
+          "partitions": 32,
+          "nprobes": 4,
+          "refine_factor": 8,
+          "dimensions": 21,
+          "pq_subvectors": 7
+        },
+        "index_seconds": 0.271,
+        "exact_workload_seconds": 0.642,
+        "reference_eligible_gallery_rows": 16618,
+        "per_query_evidence_sha256": "6bf93f1280d2959861ad7c0068b1ff16338a548f818e7cc033f88b0770a0df05"
+      },
+      {
+        "queries": 24,
+        "exact": {
+          "hit_at_10_count": 18,
+          "hit_at_10_denominator": 24,
+          "hit_at_1_count": 15,
+          "label_recall_at_10_macro": 0.01097,
+          "label_precision_at_10": 0.445833,
+          "relevant_hits_total": 107,
+          "retrieved_slots_total": 240,
+          "p50_ms": 4.811,
+          "p95_ms": 5.348
+        },
+        "ann": {
+          "hit_at_10_count": 17,
+          "hit_at_10_denominator": 24,
+          "hit_at_1_count": 14,
+          "label_recall_at_10_macro": 0.010415,
+          "label_precision_at_10": 0.4375,
+          "relevant_hits_total": 105,
+          "retrieved_slots_total": 240,
+          "p50_ms": 4.884,
+          "p95_ms": 5.613
+        },
+        "ann_agreement_with_exact_at_10": {
+          "overlap": 231,
+          "exact_neighbors": 240,
+          "micro_recall": 0.9625
+        },
+        "name": "background_noise",
+        "vector_rows": 6584,
+        "gold_definition": "Same published background-noise folder, excluding input file.",
+        "index": {
+          "index_type": "IVF_PQ",
+          "metric": "cosine",
+          "partitions": 16,
+          "nprobes": 4,
+          "refine_factor": 8,
+          "dimensions": 64,
+          "pq_subvectors": 8
+        },
+        "index_seconds": 0.171,
+        "exact_workload_seconds": 0.135,
+        "reference_eligible_gallery_rows": 6584,
+        "per_query_evidence_sha256": "2fc1883b52c9842f1b11b5ffe5e5051d854af535e43ad36f693fe22a35421fa4"
+      }
+    ]
+  },
+  "graph": {
+    "indexed_camera_windows": 1113,
+    "graph_assets": 3935,
+    "graph_edges": 3935,
+    "windows_by_sensor_link_count": {
+      "2": 511,
+      "3": 599,
+      "1": 3
+    },
+    "camera_heldout_queries": 100,
+    "max_absolute_delta_ms": 100,
+    "synchronization": "NOT_CONFIRMED",
+    "ground_truth": "Closest readable source in the same sequence within the benchmark tolerance; metadata oracle only.",
+    "query_counts": {
+      "graph_oracle_matches": 100,
+      "correct_expected_asset_members": 351,
+      "expected_asset_members": 351,
+      "returned_asset_members": 351,
+      "reference_windows_with_all_3_sensor_links": 51,
+      "exact_top10_and_all_3_graph_members_correct": 51,
+      "ann_top10_and_all_3_graph_members_correct": 51
+    },
+    "graph_api_p50_ms": 2.061,
+    "graph_api_p95_ms": 3.568,
+    "bundle_and_hash_import_seconds": 47.478,
+    "graph_snapshot_bytes": 12413637,
+    "per_query_evidence_sha256": "480d1858573016091aa9c66d32c1f7c3f513ecc4d9bfe5d892fc2e5f344cd9ba"
+  },
+  "resources": {
+    "archive": {
+      "wall_seconds": 242.338,
+      "process_peak_rss_mib": 173.55,
+      "user_cpu_seconds": 24.882,
+      "system_cpu_seconds": 12.187,
+      "cgroup_memory.max": "4294967296",
+      "cgroup_memory.peak": "4294967296"
+    },
+    "audio": {
+      "wall_seconds": 15.65,
+      "process_peak_rss_mib": 295.01,
+      "user_cpu_seconds": 7.091,
+      "system_cpu_seconds": 0.754,
+      "cgroup_memory.max": "3221225472",
+      "cgroup_memory.peak": "2690252800"
+    },
+    "camera": {
+      "wall_seconds": 894.957,
+      "process_peak_rss_mib": 2002.32,
+      "user_cpu_seconds": 1231.636,
+      "system_cpu_seconds": 28.893,
+      "gpu_allocator_peak_allocated_mib": 426.91,
+      "gpu_allocator_peak_reserved_mib": 528.0,
+      "gpu_process_peak_sampled_mib": 856,
+      "gpu_samples": 1639,
+      "cgroup_memory.max": "10737418240",
+      "cgroup_memory.peak": "10737418240"
+    },
+    "arrays": {
+      "wall_seconds": 255.232,
+      "process_peak_rss_mib": 289.89,
+      "user_cpu_seconds": 56.447,
+      "system_cpu_seconds": 8.303,
+      "cgroup_memory.max": "4294967296",
+      "cgroup_memory.peak": "4294967296"
+    },
+    "evaluation": {
+      "wall_seconds": 8.426,
+      "process_peak_rss_mib": 301.35,
+      "user_cpu_seconds": 8.597,
+      "system_cpu_seconds": 1.703,
+      "cgroup_memory.max": "4294967296",
+      "cgroup_memory.peak": "223473664"
+    },
+    "graph": {
+      "wall_seconds": 48.611,
+      "process_peak_rss_mib": 311.82,
+      "user_cpu_seconds": 1.128,
+      "system_cpu_seconds": 0.145,
+      "cgroup_memory.max": "4294967296",
+      "cgroup_memory.peak": "3465625600"
+    }
+  },
+  "regression": {
+    "tests_run": 33,
+    "passed": 33,
+    "failed": 0,
+    "skipped": 0,
+    "datajuicer_integration_enabled": true
+  }
+}

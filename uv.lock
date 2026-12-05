@@ -467,7 +467,7 @@ wheels = [
 ]
 
 [[package]]
-name = "drone-data-collector"
+name = "multimodal-store"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

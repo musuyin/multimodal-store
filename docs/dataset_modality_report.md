@@ -18,7 +18,7 @@ uv run python scripts/build_modality_report.py
 ## 来源、口径与限制
 
 - **MMAUD**：从[官方项目页](https://ntu-aris.github.io/MMAUD/)跳转到[官方链接的 Hugging Face 发布仓库](https://huggingface.co/datasets/Yuan-Shenghai/MMAUD)。读取公开 API `?blobs=true` 文件清单（本次响应约 19.8 MB），记录响应 SHA-256、发布 revision、逻辑/物理文件数、分类计数与大小；不保存整份大清单到 Git。API 响应绑定 revision，报告链接指向固定版本目录。SHA-256 是元数据响应哈希，不是本次下载复验的数据哈希。
-- MMAUD 全目录统计约 367.86 GB；拆分为 3 份的 `m3e.bag` 合计为 1 个逻辑录制。全目录同时包含 bag 和已展开表示，属于存储视图，不是去重后的样本数。另提供 `V1/filesystem_format` + `V2_V3/audio` 已展开视图；该视图不能代表全部版本的解码内容。bag 中各模态比例保持 UNKNOWN。
+    - MMAUD 全目录统计约 367.86 GB；拆分为 3 份的 `m3e.bag` 合计为 1 个逻辑录制。全目录同时包含 bag 和已展开表示，属于存储视图，不是去重后的样本数。另提供 `V1/filesystem_format` + `V2_V3/audio` 已展开视图；该视图不能代表全部版本的解码内容。bag 中各模态比例保持 UNKNOWN。
 - **Anti-UAV300**：官方页支持 RGB/IR 双模态声明，但不提供逐文件大小。本次公开 Drive 端点返回 HTTP 200，元数据读取器拒绝完整正文，没有处理登录、配额或确认页。图中的 639 JSON、636 MP4、1 Python 来自已有成员的 2026-09-29 全包验收记录，并明确标为历史证据；不是本次在线复验。分类字节数未知，大小饼图不可用。成员记录的 318 组序列与产品名 300 不一致，保留实际记录，不按名称推算数量。
 - **DroneRF**：官方 Mendeley v1 API 的 23 个发布包，共约 4.027 GB 压缩存储。根据官方说明归类为射频信号；100% 表示发布包类型，不是本次解包或 CSV 数值验证。已有 API 快照经本次条件请求/内容哈希核对未变化，保留原采集时间与最新检查时间。
 

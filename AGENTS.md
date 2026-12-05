@@ -1,4 +1,4 @@
-# AGENTS.md — data-collector 协作规则
+# AGENTS.md — multimodal-store 协作规则
 
 ## 项目目标
 

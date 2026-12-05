@@ -154,7 +154,7 @@ data/delivery_manifest.json
 ## 4. 可复现运行说明
 
 ```bash
-cd data-collector
+cd multimodal-store
 uv sync --all-groups
 
 # 静态检查
